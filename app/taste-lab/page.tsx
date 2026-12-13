@@ -10,7 +10,19 @@ export const metadata: Metadata = {
 export default function TasteLabPage() {
   return (
     <main className={styles.main} aria-label="Taste Lab">
-      <CompoundEffect />
+      <article className={styles.cell} aria-labelledby="compound-effect">
+        <header className={styles.header}>
+          <h1 id="compound-effect">[ Compound Effect ]</h1>
+          <span>click to replay</span>
+        </header>
+        <CompoundEffect className={styles.drawing} aria-label="Replay Compound Effect" />
+        <footer className={styles.footer}>
+          <span>hₙ = 45 × 1.58ⁿ</span>
+          <span>n = 0…4</span>
+          <span>5 columns · 58% growth per step</span>
+          <span>2.07 s</span>
+        </footer>
+      </article>
     </main>
   );
 }

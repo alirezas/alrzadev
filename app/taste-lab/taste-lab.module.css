@@ -1,12 +1,99 @@
 .body {
   margin: 0;
-  background: #141414;
-  color: #fff;
+  background: #10100e;
+  color: #e8e4d8;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 }
 
 .main {
   display: grid;
-  grid-template-columns: min(92vw, 85svh, 36rem);
-  place-content: center;
-  min-height: 100svh;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  max-width: 77.5rem;
+  margin-inline: auto;
+  padding: clamp(1.5rem, 5vw, 4rem) clamp(1rem, 4vw, 2.5rem);
+}
+
+.cell {
+  position: relative;
+  container-type: inline-size;
+  aspect-ratio: 1;
+  border: 1px solid #1e1e1a;
+}
+
+.header,
+.footer {
+  position: absolute;
+  inset-inline: 6.67%;
+  color: #928f84;
+  font-size: clamp(0.625rem, 1.83cqi, 0.6875rem);
+  letter-spacing: 0.06em;
+  line-height: 1.5;
+  pointer-events: none;
+}
+
+.header {
+  top: 5%;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+}
+
+.header h1 {
+  margin: 0;
+  color: #3895ff;
+  font-size: clamp(0.6875rem, 2.17cqi, 0.8125rem);
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.cell .drawing {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  padding: 13% 14% 15%;
+}
+
+.drawing:focus-visible {
+  outline: 2px solid #3895ff;
+  outline-offset: 3px;
+}
+
+.footer {
+  bottom: 4.5%;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  row-gap: 0.3em;
+  padding-top: 1.8%;
+  border-top: 1px dashed #34342f;
+  font-variant-numeric: tabular-nums;
+}
+
+.footer span:nth-child(-n + 2) {
+  color: #b9b4a8;
+}
+
+.footer span:nth-child(even) {
+  text-align: end;
+}
+
+@media (max-width: 48rem) {
+  .main {
+    grid-template-columns: 1fr;
+    max-width: 37.5rem;
+  }
+}
+
+@container (width < 340px) {
+  .header,
+  .footer {
+    letter-spacing: normal;
+  }
+
+  .header h1 {
+    letter-spacing: 0.06em;
+  }
 }
