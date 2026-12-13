@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import CompoundEffect from "@/components/compound-effect";
+import Order from "@/components/order";
 import styles from "./taste-lab.module.css";
 
 export const metadata: Metadata = {
@@ -21,6 +22,19 @@ export default function TasteLabPage() {
           <span>n = 0…4</span>
           <span>5 columns · 58% growth per step</span>
           <span>2.07 s</span>
+        </footer>
+      </article>
+      <article className={styles.cell} aria-labelledby="order">
+        <header className={styles.header}>
+          <h1 id="order">[ Order ]</h1>
+          <span>click to replay</span>
+        </header>
+        <Order className={styles.drawing} aria-label="Replay Order" />
+        <footer className={styles.footer}>
+          <span>x = 98(i − j)</span>
+          <span>y = 49(i + j)</span>
+          <span>9 discs · 3 × 3 grid</span>
+          <span>3.07 s</span>
         </footer>
       </article>
     </main>

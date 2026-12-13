@@ -1,0 +1,81 @@
+.root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.root svg {
+  display: block;
+  width: 100%;
+}
+
+.root mask {
+  fill: none;
+  stroke: white;
+  stroke-width: 4.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  forced-color-adjust: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .root svg {
+    transition: transform 160ms var(--ease-out);
+  }
+
+  .root:active:not(:focus-visible) svg {
+    transform: scale(0.97);
+  }
+
+  /* Travel sampled from the recording at 30 fps. */
+  .outline,
+  .rim {
+    stroke-dasharray: 1 2;
+    animation: draw var(--duration) var(--travel) var(--draw) backwards;
+  }
+
+  .outline {
+    --duration: calc(14s / 30);
+    --travel: linear(0, .005, .02, .055, .125, .25, .44, .62, .75, .84, .9, .945, .975, .99, 1);
+  }
+
+  .rim {
+    --duration: calc(7s / 30);
+    --travel: linear(0, .1, .35, .65, .83, .92, .98, 1);
+    animation-delay: calc(var(--draw) + 8s / 30);
+  }
+
+  .cover {
+    animation: fade 100ms linear calc(var(--draw) + 200ms) backwards;
+  }
+
+  .disc {
+    --travel: linear(0, .09, .19, .31, .45, .605, .72, .795, .845, .88, .905, .925, .94, .952, .962, .97, .977, .983, .988, .993, .996, .999, 1);
+    animation: arrange calc(22s / 30) var(--travel) var(--move) backwards;
+  }
+}
+
+@keyframes draw {
+  from { stroke-dashoffset: 1.001; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes arrange {
+  from { transform: var(--scatter); }
+}
+
+@keyframes fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root[data-replay="true"] svg > g {
+    animation: fade 200ms var(--ease-out);
+  }
+}
