@@ -1,0 +1,185 @@
+.root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.root svg {
+  display: block;
+  width: 100%;
+}
+
+.root mask {
+  fill: none;
+  stroke: white;
+  stroke-width: 4.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  forced-color-adjust: none;
+}
+
+.shadow {
+  stroke-dasharray: 0 1;
+  opacity: 0;
+}
+
+.elevate,
+.growth {
+  --lift: 78.5;
+}
+
+.walls {
+  transform-box: fill-box;
+  transform-origin: bottom;
+}
+
+.root[aria-pressed="true"] :is(.elevate, .growth) .body {
+  transform: translateY(calc(-1px * var(--lift)));
+}
+
+.root[aria-pressed="true"] .walls {
+  transform: scaleY(calc(1 + var(--lift) / 14));
+}
+
+.root[aria-pressed="true"] .shadow {
+  opacity: 1;
+}
+
+.root[aria-pressed="true"] .arrange {
+  transform: var(--grid);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .root svg {
+    transition: transform 160ms var(--ease-out);
+  }
+
+  .root:active:not(:focus-visible) svg {
+    transform: scale(0.97);
+  }
+
+  /* Order and the individual primitives share the sampled 30 fps curves. */
+  :is(.enter, .exit) :is(.outline, .rim) {
+    stroke-dasharray: 1 2;
+  }
+
+  .glide,
+  .arrange {
+    --travel: linear(0, .09, .19, .31, .45, .605, .72, .795, .845, .88, .905, .925, .94, .952, .962, .97, .977, .983, .988, .993, .996, .999, 1);
+  }
+
+  .arrange {
+    transition: transform calc(22s / 30) var(--travel);
+  }
+
+  /* Stagger only the assembly. On leave, return immediately from the current pose. */
+  .root[aria-pressed="true"] .arrange {
+    transition-delay: var(--delay);
+  }
+
+  .root[aria-pressed="true"] .enter .outline {
+    animation: enterOutline 2s linear(0, .005, .02, .055, .125, .25, .44, .62, .75, .84, .9, .945, .975, .99, 1) infinite;
+  }
+
+  .root[aria-pressed="true"] .enter .rim {
+    animation: enterRim 2s linear(0, .1, .35, .65, .83, .92, .98, 1) infinite;
+  }
+
+  .root[aria-pressed="true"] .glide {
+    animation: square 2s var(--travel) infinite;
+  }
+
+  /* The top and walls must reverse together, even mid-lift. */
+  :is(.elevate, .growth) :is(.body, .walls) {
+    transition: transform calc(7s / 30) linear(0, .307, .72, .937, .968, .985, .994, 1);
+  }
+
+  .root[aria-pressed="true"] :is(.elevate, .growth) :is(.body, .walls) {
+    --rise: linear(0, .055, .337, .527 16.67%, .7 25%, .799 27.78%, .857, .894, .921, .941, .955, .967, .982, .988, .993, .995, .998, .999, 1);
+    transition: transform 600ms var(--rise) var(--delay, 0s);
+  }
+
+  .shadow {
+    transition: opacity calc(1s / 30) linear calc(2s / 30);
+  }
+
+  .root[aria-pressed="true"] .shadow {
+    transition-delay: calc(1s / 30);
+  }
+
+  .root[aria-pressed="true"] .hop .body {
+    animation: hop calc(22s / 30) var(--delay, 0s) infinite;
+  }
+
+  .root[aria-pressed="true"] .exit .outline {
+    animation: erase 2s linear(0, .108 9.09%, .451 27.27%, .642, .773, .857, .916, .953, .976, .992, 1) infinite;
+  }
+
+  .root[aria-pressed="true"] .exit .rim {
+    animation: erase 2s linear(0, .153 9.09%, .576 27.27%, .744, .854, .915, .955, .978, .994, 1, 1) infinite;
+  }
+}
+
+/* One 2 s loop is 60 frames. Trace the outline on 0–14 and the rim on 8–15. */
+@keyframes enterOutline {
+  from { stroke-dashoffset: 1.001; }
+  23.333%, to { stroke-dashoffset: 0; }
+}
+
+@keyframes enterRim {
+  0%, 13.333% { stroke-dashoffset: 1.001; }
+  25%, to { stroke-dashoffset: 0; }
+}
+
+/* Project the four equal ground steps onto the disc's 2:1 plane. */
+@keyframes square {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(72px, 36px); }
+  50% { transform: translate(0, 72px); }
+  75% { transform: translate(-72px, 36px); }
+}
+
+@keyframes hop {
+  0% {
+    transform: translateY(0);
+    animation-timing-function: linear(0, .056, .215, .363, .502, .628, .738, .904, .956, .991, 1);
+  }
+  45.45% {
+    transform: translateY(-26.8px);
+    animation-timing-function: linear(0, .007, .031, .079, .139, .218, .304, .515, .627, .746, .863, .98, 1);
+  }
+  100% { transform: translateY(0); }
+}
+
+/* Erase over 11 frames, then reset without drawing the strokes in reverse. */
+@keyframes erase {
+  0%, 50%, 100% { stroke-dashoffset: 0; opacity: 1; }
+  /* Fade the round caps over the last three frames and keep the pause blank. */
+  13.333% { opacity: 1; }
+  18.333% {
+    stroke-dashoffset: -1.001;
+    opacity: 0;
+    animation-timing-function: step-end;
+  }
+}
+
+@keyframes fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root[aria-pressed="true"] .hop .body {
+    transform: translateY(-26.8px);
+  }
+
+  .root[aria-pressed="true"] svg {
+    animation: fade 200ms var(--ease-out);
+  }
+}
