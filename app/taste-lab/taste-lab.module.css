@@ -1,0 +1,12 @@
+.body {
+  margin: 0;
+  background: #141414;
+  color: #fff;
+}
+
+.main {
+  display: grid;
+  grid-template-columns: min(92vw, 85svh, 36rem);
+  place-content: center;
+  min-height: 100svh;
+}
