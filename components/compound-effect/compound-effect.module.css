@@ -1,0 +1,75 @@
+.root {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.root svg {
+  display: block;
+  width: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 4.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.dots {
+  stroke-width: 5.4;
+  stroke-dasharray: 0 17.63;
+}
+
+/* Travel along each normalized path, sampled from successive video frames. */
+.trace,
+.outline,
+.rim {
+  stroke-dasharray: 1 2;
+  animation: draw var(--duration) var(--travel) backwards;
+}
+
+.trace {
+  --duration: 700ms;
+  --travel: linear(0, .003, .01, .02, .045, .078, .19, .28, .385, .5, .59, .68, .74, .80, .845, .88, .92, .945, .96, .97, .985, 1);
+}
+
+.outline {
+  --duration: calc(17s / 30);
+  --travel: linear(0, .01, .03, .065, var(--rise), .49, .63, .73, .81, .86, .9, .935, .96, .98, .99, .997, 1);
+  animation-delay: var(--start);
+}
+
+.rim {
+  --duration: 300ms;
+  --travel: linear(0, .02, .07, var(--turn), .98, 1);
+  animation-delay: calc(var(--start) + 300ms);
+}
+
+.cover {
+  animation: cover 200ms ease-in calc(var(--start) + 333.33ms) backwards;
+}
+
+@keyframes draw {
+  from { stroke-dashoffset: 1.001; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes cover {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root[data-replay="false"] path {
+    animation: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .root mask {
+    forced-color-adjust: none;
+  }
+}
