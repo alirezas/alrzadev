@@ -6,12 +6,50 @@
 }
 
 .main {
+  --gap: clamp(1.5rem, 3vw, 2.5rem);
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(1.5rem, 3vw, 2.5rem);
+  gap: var(--gap);
   max-width: 77.5rem;
   margin-inline: auto;
   padding: clamp(1.5rem, 5vw, 4rem) clamp(1rem, 4vw, 2.5rem);
+}
+
+.discs {
+  grid-column: 1 / -1;
+}
+
+.primitives {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: var(--gap);
+}
+
+.primitives > h2 {
+  grid-column: 1 / -1;
+  margin: 1.5rem 0 -0.5rem;
+  font-size: 0.75rem;
+  color: #b9b4a8;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.sectionTitle {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.sectionTitle::after {
+  content: "";
+  flex: 1;
+  border-top: 1px solid #34342f;
 }
 
 .cell {
@@ -41,7 +79,7 @@
   gap: 0.25rem 1rem;
 }
 
-.header h1 {
+.header :is(h1, h3) {
   margin: 0;
   color: #3895ff;
   font-size: clamp(0.6875rem, 2.17cqi, 0.8125rem);
@@ -50,7 +88,19 @@
   text-transform: uppercase;
 }
 
+.hoverHint {
+  display: none;
+}
+
 @media (hover: hover) and (pointer: fine) {
+  .hoverHint {
+    display: inline;
+  }
+
+  .tapHint {
+    display: none;
+  }
+
   .header span {
     transition: color 160ms ease;
   }
@@ -103,7 +153,7 @@
     letter-spacing: normal;
   }
 
-  .header h1 {
+  .header :is(h1, h3) {
     letter-spacing: 0.06em;
   }
 }
