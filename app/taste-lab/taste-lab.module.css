@@ -50,6 +50,16 @@
   text-transform: uppercase;
 }
 
+@media (hover: hover) and (pointer: fine) {
+  .header span {
+    transition: color 160ms ease;
+  }
+
+  .cell:hover .header span {
+    color: #e8e4d8;
+  }
+}
+
 .cell .drawing {
   position: absolute;
   inset: 0;

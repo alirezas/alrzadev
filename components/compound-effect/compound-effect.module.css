@@ -1,4 +1,5 @@
 .root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   display: block;
   width: 100%;
   padding: 0;
@@ -18,12 +19,22 @@
   stroke-linejoin: round;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .root svg {
+    transition: transform 160ms var(--ease-out);
+  }
+
+  .root:active:not(:focus-visible) svg {
+    transform: scale(0.97);
+  }
+}
+
 .dots {
   stroke-width: 5.4;
   stroke-dasharray: 0 17.63;
 }
 
-/* Travel along each normalized path, sampled from successive video frames. */
+/* Combine the recording's samples into one travel curve per stroke type. */
 .trace,
 .outline,
 .rim {
@@ -38,18 +49,18 @@
 
 .outline {
   --duration: calc(17s / 30);
-  --travel: linear(0, .01, .03, .065, var(--rise), .49, .63, .73, .81, .86, .9, .935, .96, .98, .99, .997, 1);
+  --travel: linear(0, .01, .03, .065, .12, .21, .34, .49, .63, .73, .81, .86, .9, .935, .96, .98, .99, .997, 1);
   animation-delay: var(--start);
 }
 
 .rim {
   --duration: 300ms;
-  --travel: linear(0, .02, .07, var(--turn), .98, 1);
+  --travel: linear(0, .02, .07, .17, .35, .59, .77, .87, .93, .98, 1);
   animation-delay: calc(var(--start) + 300ms);
 }
 
 .cover {
-  animation: cover 200ms ease-in calc(var(--start) + 333.33ms) backwards;
+  animation: fade 200ms var(--ease-out) calc(var(--start) + 333.33ms) backwards;
 }
 
 @keyframes draw {
@@ -57,14 +68,18 @@
   to { stroke-dashoffset: 0; }
 }
 
-@keyframes cover {
+@keyframes fade {
   from { opacity: 0; }
   to { opacity: 1; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .root[data-replay="false"] path {
+  .root path {
     animation: none;
+  }
+
+  .root[data-replay="true"] svg > g {
+    animation: fade 200ms var(--ease-out);
   }
 }
 

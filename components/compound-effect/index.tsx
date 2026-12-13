@@ -11,22 +11,13 @@ const guide = `M87 617 Q86 614 86 608 V586 Q86 575 98 569 L477 380
 
 const rim = "M52 1 Q52 5 46 8 L11 25 Q0 30 -11 25 L-46 8 Q-52 5 -52 1";
 
-// The outlines start 11 frames apart. The capture skips a different sample
-// on each pass, most noticeably at the fast turns of the outline and rim.
-const timings = [
-  { rise: ".12, .21", turn: ".17, .35, .59, .77, .93" },
-  { rise: ".12, .34", turn: ".17, .35, .59, .87, .93" },
-  { rise: ".21, .34", turn: ".17, .35, .77, .87, .93" },
-  { rise: ".21, .34", turn: ".17, .35, .59, .87, .93" },
-  { rise: ".21, .34", turn: ".35, .59, .77, .87, .93" },
-];
-
-const columns = timings.map(({ rise, turn }, i) => {
+// The outlines start 11 frames apart at 30 fps.
+const columns = Array.from({ length: 5 }, (_, i) => {
   const height = 45 * 1.58 ** i;
   const x = 171 + i * 82.75;
   const y = 584 - i * 41.25 - height;
   return {
-    style: { "--start": `${(i * 11) / 30}s`, "--rise": rise, "--turn": turn } as CSSProperties,
+    style: { "--start": `${(i * 11) / 30}s` } as CSSProperties,
     transform: `translate(${x} ${y})`,
     outline: `M-59 ${height} V0 Q-59 -5 -52 -8 L-15 -25 Q0 -31 15 -25
       L52 -8 Q59 -5 59 0 V${height} q0 5 -7 8 l-37 17 q-15 6 -30 0 l-37 -17 q-7 -3 -7 -8 Z`,
@@ -36,7 +27,7 @@ const columns = timings.map(({ rise, turn }, i) => {
 function Drawing() {
   const id = useId();
   return (
-    <svg viewBox="16 64 640 640" aria-hidden="true">
+    <g>
       <mask id={id}>
         <path className={styles.trace} d={guide} stroke="white" strokeWidth="10" pathLength="1" />
       </mask>
@@ -57,7 +48,7 @@ function Drawing() {
           </g>
         );
       }, <path className={styles.dots} d={guide} mask={`url(#${id})`} />)}
-    </svg>
+    </g>
   );
 }
 
@@ -82,7 +73,9 @@ export default function CompoundEffect({
       aria-label={label}
       onClick={() => setReplay((count) => count + 1)}
     >
-      <Drawing key={replay} />
+      <svg viewBox="16 64 640 640" aria-hidden="true">
+        <Drawing key={replay} />
+      </svg>
     </button>
   );
 }
