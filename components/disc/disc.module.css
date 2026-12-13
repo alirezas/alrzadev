@@ -51,6 +51,10 @@
   opacity: 1;
 }
 
+.root[aria-pressed="true"] .arrange {
+  transform: var(--grid);
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .root svg {
     transition: transform 160ms var(--ease-out);
@@ -61,30 +65,8 @@
   }
 
   /* Order and the individual primitives share the sampled 30 fps curves. */
-  :is(.enter, .exit, .arrange) :is(.outline, .rim) {
+  :is(.enter, .exit) :is(.outline, .rim) {
     stroke-dasharray: 1 2;
-  }
-
-  .arrange :is(.outline, .rim) {
-    animation: draw var(--duration) var(--travel) var(--draw) backwards;
-  }
-
-  :is(.enter, .arrange) .outline {
-    --duration: calc(14s / 30);
-    --travel: linear(0, .005, .02, .055, .125, .25, .44, .62, .75, .84, .9, .945, .975, .99, 1);
-  }
-
-  :is(.enter, .arrange) .rim {
-    --duration: calc(7s / 30);
-    --travel: linear(0, .1, .35, .65, .83, .92, .98, 1);
-  }
-
-  .arrange .rim {
-    animation-delay: calc(var(--draw) + 8s / 30);
-  }
-
-  .arrange .cover {
-    animation: fade 100ms linear calc(var(--draw) + 200ms) backwards;
   }
 
   .glide,
@@ -93,15 +75,20 @@
   }
 
   .arrange {
-    animation: glide calc(22s / 30) var(--travel) var(--move) backwards;
+    transition: transform calc(22s / 30) var(--travel);
+  }
+
+  /* Stagger only the assembly. On leave, return immediately from the current pose. */
+  .root[aria-pressed="true"] .arrange {
+    transition-delay: var(--delay);
   }
 
   .root[aria-pressed="true"] .enter .outline {
-    animation: enterOutline 2s var(--travel) infinite;
+    animation: enterOutline 2s linear(0, .005, .02, .055, .125, .25, .44, .62, .75, .84, .9, .945, .975, .99, 1) infinite;
   }
 
   .root[aria-pressed="true"] .enter .rim {
-    animation: enterRim 2s var(--travel) infinite;
+    animation: enterRim 2s linear(0, .1, .35, .65, .83, .92, .98, 1) infinite;
   }
 
   .root[aria-pressed="true"] .glide {
@@ -115,7 +102,7 @@
 
   .root[aria-pressed="true"] :is(.elevate, .growth) :is(.body, .walls) {
     --rise: linear(0, .055, .337, .527 16.67%, .7 25%, .799 27.78%, .857, .894, .921, .941, .955, .967, .982, .988, .993, .995, .998, .999, 1);
-    transition: transform 600ms var(--rise);
+    transition: transform 600ms var(--rise) var(--delay, 0s);
   }
 
   .shadow {
@@ -127,7 +114,7 @@
   }
 
   .root[aria-pressed="true"] .hop .body {
-    animation: hop calc(22s / 30) infinite;
+    animation: hop calc(22s / 30) var(--delay, 0s) infinite;
   }
 
   .root[aria-pressed="true"] .exit .outline {
@@ -137,15 +124,6 @@
   .root[aria-pressed="true"] .exit .rim {
     animation: erase 2s linear(0, .153 9.09%, .576 27.27%, .744, .854, .915, .955, .978, .994, 1, 1) infinite;
   }
-}
-
-@keyframes draw {
-  from { stroke-dashoffset: 1.001; }
-  to { stroke-dashoffset: 0; }
-}
-
-@keyframes glide {
-  from { transform: var(--scatter); }
 }
 
 /* One 2 s loop is 60 frames. Trace the outline on 0–14 and the rim on 8–15. */
@@ -197,8 +175,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .root[data-replay="true"] svg > g,
-  .root[aria-pressed="true"] svg > g {
+  .root[aria-pressed="true"] .hop .body {
+    transform: translateY(-26.8px);
+  }
+
+  .root[aria-pressed="true"] svg {
     animation: fade 200ms var(--ease-out);
   }
 }
